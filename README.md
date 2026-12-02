@@ -131,6 +131,6 @@ Leia o [CONTRIBUTING.md](.github/CONTRIBUTING.md) (fluxo Git, Conventional Commi
 
 > **Repositórios.** O desenvolvimento continua neste *fork* — [`WagnerxOliveira/DesperrengueApp_TAI3`](https://github.com/WagnerxOliveira/DesperrengueApp_TAI3) (CI, releases beta e GitHub Pages) — e o repositório original da disciplina, [`Washington-Freitas/DesperrengueApp_TAI3`](https://github.com/Washington-Freitas/DesperrengueApp_TAI3), é mantido como remoto `upstream` (histórico preservado; PRs entre os dois seguem possíveis).
 
-###⚖️ Licença
+##⚖️ Licença
 
 **Todos os direitos reservados** — ver [LICENSE.md](./LICENSE.md). Uso para avaliação acadêmica permitido; uso comercial e redistribuição dependem de autorização.
