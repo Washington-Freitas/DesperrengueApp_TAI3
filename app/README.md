@@ -2,7 +2,7 @@
 
 Aplicativo Flutter do **Desperrengue** (marketplace de serviços residenciais). Visão geral no [README raiz](../README.md); backend em [`../supabase`](../supabase/README.md); especificações das telas em [`../docs/specs`](../docs/specs).
 
-## Uma conta, dois modos
+# Uma conta, dois modos
 
 O mesmo usuário pode **pedir serviços (Cliente)** e **prestar serviços (Profissional)**. Depois do login:
 
@@ -15,7 +15,7 @@ login ──▶ seleção de modo ("Como você deseja usar o Desperrengue hoje?"
 * Quem tem **um único modo** cadastrado cai direto nele; quem tem os dois escolhe. "Trocar de modo" (Perfil) reabre a escolha.
 * O tema muda com o modo: **laranja** (cliente) e **azul** (profissional).
 
-## Arquitetura
+# Arquitetura
 
 ```
 lib/
@@ -42,7 +42,7 @@ lib/
 
 **Roteamento:** `AuthGate` observa a sessão e o deep link do e-mail; `PostAuthRouter` lê `profiles` e aplica `destinationFor(profile, mode:)`. Telas de um pedido (`ClientJobScreen`, `ProviderJobScreen`) assistem o registro em **tempo real** e trocam de tela conforme o estado (aguardando orçamento → pagamento → execução → conclusão).
 
-## Fluxo implementado
+# Fluxo implementado
 
 | Cliente | Profissional |
 | :-- | :-- |
@@ -54,7 +54,7 @@ lib/
 | Resumo → avaliação (estrelas, tags, gorjeta simulada) | Carteira (saldo, custódia, semana, últimos serviços) · avaliar cliente |
 | Relatar problema → protocolo e SLA de 24 h | "Tive um problema" → garantia e mediação |
 
-## Comandos
+# Comandos
 
 ```bash
 flutter pub get
@@ -65,12 +65,12 @@ flutter run         # escolha o emulador/dispositivo
 
 Parâmetros opcionais de build: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ABSTRACT_API_KEY` (ver README raiz).
 
-## Plataformas
+# Plataformas
 
 - **Android:** `applicationId = br.com.desperrengue.app`; permissão `INTERNET`; deep links `desperrengue://onboarding` e `br.com.desperrengue.app://login-callback`.
 - **iOS:** `Info.plist` com descrições de câmera/fotos e os mesmos esquemas de URL.
 
-## Banco de dados
+# Banco de dados
 
 A fonte da verdade é [`../supabase/migrations`](../supabase/migrations) (e o teste de regras em `../supabase/tests`).
 
