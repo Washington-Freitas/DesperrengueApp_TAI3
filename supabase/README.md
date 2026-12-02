@@ -123,4 +123,22 @@ supabase db query --linked -f supabase/tests/security_smoke.sql
 
 Roda numa transação **sempre abortada** (nada é gravado) e imprime o relatório `ok`/`FAIL` com **62 verificações**: auto-aprovação e escalada de papel, multi-modo, convites, privacidade de orçamentos/endereço/PIN, limite de 3 orçamentos, aceite, custódia, PIN com tentativas persistidas, comissão, avaliações, chat, emergência (estorno por expiração e por cancelamento), disputa e acesso anônimo. Esperado: `FALHAS=0`.
 
+## Segredos (nomes — nunca valores)
+
+| Onde | Nome |
+| :-- | :-- |
+| Secrets da Edge Function | `RESEND_API_KEY`, `WEBHOOK_SECRET`, `PIX_WEBHOOK_SECRET` (função `pix-webhook`) (+ `SUPABASE_*` padrão) |
+| Vault do banco | `kyc_webhook_secret` (mesmo valor de `WEBHOOK_SECRET`) |
+| Opcionais da função | `EMAIL_FROM`, `ONBOARDING_DEEP_LINK` |
+
+Para rotacionar o segredo do webhook, gere um novo valor, atualize o Vault (`vault.update_secret`) **e** o secret da função (`supabase secrets set WEBHOOK_SECRET=...`) e reimplante a função.
+
+## Deploy da Edge Function
+
+```bash
+supabase functions deploy enviar-email-aprovacao --use-api --no-verify-jwt
+supabase functions deploy excluir-conta --no-verify-jwt   # o JWT do usuário é validado dentro da função
+supabase functions deploy pix-webhook --no-verify-jwt     # autenticada pelo header x-webhook-secret (PIX_WEBHOOK_SECRET)
+```
+
 
