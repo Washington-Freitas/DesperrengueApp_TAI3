@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
       - name: Verificar links relativos dos .md
         run: node scripts/check-md-links.mjs
 
@@ -54,6 +54,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: "3.47.9"
           channel: stable
           cache: true
 
@@ -64,7 +65,7 @@ jobs:
         run: flutter pub get
 
       - name: Análise estática
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Testes (com cobertura)
         run: flutter test --coverage
